@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "packages": [
+  {
+   "name": "hello",
+   "version": "1.0.0",
+   "title": "Hello",
+   "description": "Greets you from a window. The smallest example package.",
+   "author": "SegFault777",
+   "license": "GPL-3.0-only",
+   "file": "HELLO.MWP",
+   "abi": 4,
+   "min_miniwin": "1.1-alpha-15",
+   "keywords": [
+    "example",
+    "hello"
+   ],
+   "dependencies": [],
+   "size": 2806,
+   "sha256": "81a0a5d54a05511430b9886bd3ccca8a0d5c1663e4071a94f5b0e0f3f1b6c1df",
+   "path": "dist/hello/1.0.0/HELLO.MWP"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# After a merge: "build" runs the packages' code with a read-only token; "publish" holds the write token and runs only tools/pkg.py, on the files built.
+name: publish
+on:
+  push:
+    branches: [main]
+    paths: ["packages/**", "libs/**", "tools/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: publish
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/checkout@v7
+        with: { repository: SegFault777/Canary-MiniWin, path: .miniwin, persist-credentials: false }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends gcc-multilib nasm python3-pil
+      - run: python3 tools/pkg.py build --miniwin .miniwin
+      - uses: actions/upload-artifact@v7
+        with: { name: out, path: out/ }
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: { name: out, path: out/ }
+      - run: python3 tools/pkg.py publish
+      - run: |
+          git add dist index.json
+          git diff --cached --quiet && exit 0
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Publish packages"
+          git push

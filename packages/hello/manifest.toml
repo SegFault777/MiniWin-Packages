@@ -1,0 +1,12 @@
+schema = 1
+name = "hello"
+version = "1.0.0"
+title = "Hello"
+description = "Greets you from a window. The smallest example package."
+author = "SegFault777"
+license = "GPL-3.0-only"
+file = "HELLO.MWP"
+abi = 4
+min_miniwin = "1.1-alpha-15"
+keywords = ["example", "hello"]
+dependencies = []
