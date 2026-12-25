@@ -2,7 +2,7 @@
 
 The package repository of [MiniWin](https://github.com/SegFault777/Canary-MiniWin), for `mwpm`, the MiniWin Package Manager.
 
-**State: stage 1.** The repository, its format and its checks are here. `mwpm` itself is not in MiniWin yet (see the stages below).
+**State: stage 2.** MiniWin 1.1-alpha-15-ad has `mwpm update`, `search` and `info`. Installing is not in yet (see the stages below).
 
 ## Layout
 
@@ -42,7 +42,7 @@ Packages are programs that run on other people's machines: they are reviewed bef
 ## Stages
 
 1. **Repository** (done): format, `hello`, checks and publishing.
-2. `mwpm update`, `search`, `info` in MiniShell (reads `index.json` over HTTPS).
+2. `mwpm update`, `search`, `info` in MiniShell (reads `index.json` over HTTPS) (done).
 3. `mwpm install`, `remove` into `/progs/<name>/`, with size and SHA-256 verification.
 4. `mwpm upgrade`, dependencies; kept on an installed drive, gone after a reboot from the Live CD.
 5. More packages.
