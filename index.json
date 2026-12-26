@@ -19,6 +19,28 @@
    "size": 2806,
    "sha256": "81a0a5d54a05511430b9886bd3ccca8a0d5c1663e4071a94f5b0e0f3f1b6c1df",
    "path": "dist/hello/1.0.0/HELLO.MWP"
+  },
+  {
+   "name": "text-editor-plus",
+   "version": "1.0.0",
+   "title": "Text Editor+",
+   "description": "A notepad that previews Markdown and LaTeX (a useful subset), with maths symbols.",
+   "author": "SegFault777",
+   "license": "GPL-3.0-only",
+   "file": "EDITPLUS.MWP",
+   "abi": 4,
+   "min_miniwin": "1.1-alpha-15",
+   "keywords": [
+    "editor",
+    "notepad",
+    "markdown",
+    "latex",
+    "math"
+   ],
+   "dependencies": [],
+   "size": 14781,
+   "sha256": "2b64e3cc1fd294939eecedb117301b5c29990a5a9de73d7f767f644ba8ea48fd",
+   "path": "dist/text-editor-plus/1.0.0/EDITPLUS.MWP"
   }
  ]
 }
