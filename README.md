@@ -2,7 +2,7 @@
 
 The package repository of [MiniWin](https://github.com/SegFault777/Canary-MiniWin), for `mwpm`, the MiniWin Package Manager.
 
-**State: stage 3.** MiniWin 1.1-alpha-15-ae has `mwpm update`, `search`, `info`, `install` and `remove`. `upgrade` and dependencies are not in yet (see the stages below).
+**State: stage 5 has begun.** `mwpm update`, `search`, `info`, `install`, `upgrade` and `remove` are in MiniWin 1.1-alpha-15; the packages are `hello` and `text-editor-plus`.
 
 ## Layout
 
@@ -44,5 +44,14 @@ Packages are programs that run on other people's machines: they are reviewed bef
 1. **Repository** (done): format, `hello`, checks and publishing.
 2. `mwpm update`, `search`, `info` in MiniShell (reads `index.json` over HTTPS) (done).
 3. `mwpm install`, `remove` into `/progs/<name>/`, with size and SHA-256 verification. (done; names up to 24 characters can be installed)
-4. `mwpm upgrade`, dependencies; kept on an installed drive, gone after a reboot from the Live CD.
-5. More packages.
+4. `mwpm upgrade`, dependencies; kept on an installed drive, gone after a reboot from the Live CD (done).
+5. More packages (in progress).
+
+## Packages
+
+| name | what it is |
+|---|---|
+| `hello` | the smallest example |
+| `text-editor-plus` | a notepad with a preview of Markdown and LaTeX (a subset: sections, lists, styles, verbatim, maths with fractions, roots, scripts, Greek letters and common symbols). Typing is ASCII; a file holds up to 23 KB. Arrow keys need MiniWin 1.1-alpha-15-ag. |
+
+A package may bring a `test.sh`; the check workflow runs it.

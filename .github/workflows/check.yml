@@ -17,3 +17,5 @@ jobs:
       - run: python3 tools/pkg.py check
       - run: python3 tools/pkg.py index --check
       - run: python3 tools/pkg.py build --miniwin .miniwin
+      - name: The packages' own tests (packages/<name>/test.sh)
+        run: for t in packages/*/test.sh; do [ -f "$t" ] || continue; echo "== $t"; bash "$t"; done

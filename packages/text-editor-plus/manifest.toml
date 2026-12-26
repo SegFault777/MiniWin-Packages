@@ -1,0 +1,12 @@
+schema = 1
+name = "text-editor-plus"
+version = "1.0.0"
+title = "Text Editor+"
+description = "A notepad that previews Markdown and LaTeX (a useful subset), with maths symbols."
+author = "SegFault777"
+license = "GPL-3.0-only"
+file = "EDITPLUS.MWP"
+abi = 4
+min_miniwin = "1.1-alpha-15"
+keywords = ["editor", "notepad", "markdown", "latex", "math"]
+dependencies = []
