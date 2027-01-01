@@ -14,7 +14,7 @@ dist/<name>/<version>/     the built programs (written by CI)
 tools/pkg.py               check, build, publish
 ```
 
-On MiniWin a package will be installed into `/progs/<name>/`.
+On MiniWin a package is installed into `/progs/<name>/`; the program finds its own files through `sys.app_dir` (API v5).
 
 ## Adding a package (pull request)
 
@@ -32,7 +32,8 @@ After the merge CI builds the package, adds it to `dist/` and rewrites `index.js
 | `name` | the folder's name: `a-z 0-9 -`, at most 31 |
 | `version` | `MAJOR.MINOR.PATCH` |
 | `title`, `description`, `author`, `license` | printable ASCII |
-| `file` | the program's file name, `NAME.MWP`; at most 61440 bytes |
+| `file` | the program's file name, `NAME.mwp`; at most 61440 bytes, or 245760 for a large one (`@mwp large`, SDK 4.0) |
+| `files` | optional: up to 8 more files `build.sh` puts beside the program, such as `lib/x.slb` or `data.txt` (one folder deep, 245760 bytes each); MiniWin 1.1-alpha-15-ap or newer installs them |
 | `abi` | the oldest MiniWin program ABI it needs |
 | `min_miniwin` | the oldest MiniWin version |
 | `keywords`, `dependencies` | lists of names; `keywords` is what `mwpm search` also looks at |
